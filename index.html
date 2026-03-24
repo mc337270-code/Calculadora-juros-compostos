@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Calculadora de Juros Compostos</title>
+
   <style>
     body {
       background: #0a0a0a;
@@ -18,14 +19,13 @@
       background: #111;
       padding: 25px;
       border-radius: 15px;
-      box-shadow: 0 0 20px #00ff88;
-      width: 300px;
-      
+      box-shadow: 0 0 25px #00ff88;
+      width: 320px;
       text-align: center;
     }
 
     h2 {
-      margin-bottom: 20px;
+      margin-bottom: 15px;
     }
 
     input {
@@ -36,7 +36,6 @@
       border-radius: 8px;
       background: #000;
       color: #00ff88;
-      outline: none;
       text-align: center;
     }
 
@@ -52,13 +51,10 @@
       width: 45%;
     }
 
-    button:hover {
-      background: #00cc66;
-    }
-
     .resultado {
       margin-top: 15px;
       text-align: left;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -66,11 +62,13 @@
 <body>
 
 <div class="container">
-  <h2>💚 Calculadora de Juros</h2>
+  <h2>💚 Juros Compostos</h2>
 
   <input type="number" id="valor" placeholder="Valor mensal (R$)">
-  <input type="number" id="taxa" placeholder="Taxa (%)">
-  <input type="number" id="meses" placeholder="Meses">
+  <input type="number" id="taxa" placeholder="Taxa mensal (%)">
+  
+  <!-- já fixo em 48 meses como pede -->
+  <input type="number" id="meses" value="48">
 
   <div>
     <button onclick="calcular()">Calcular</button>
@@ -97,19 +95,20 @@ function calcular() {
     montante = (montante + valor) * (1 + taxa);
   }
 
-  let total = valor * meses;
-  let juros = montante - total;
+  let totalInvestido = valor * meses;
+  let juros = montante - totalInvestido;
 
   document.getElementById("resultado").innerHTML =
-    `<p>💰 Total investido: R$ ${total.toFixed(2)}</p>
-     <p>📈 Juros ganhos: R$ ${juros.toFixed(2)}</p>
+    `<h3>Resultado:</h3>
+     <p>💰 Total investido no período: R$ ${totalInvestido.toFixed(2)}</p>
+     <p>📈 Total de juros (rendimento): R$ ${juros.toFixed(2)}</p>
      <p>🏦 Montante final: R$ ${montante.toFixed(2)}</p>`;
 }
 
 function limpar() {
   document.getElementById("valor").value = "";
   document.getElementById("taxa").value = "";
-  document.getElementById("meses").value = "";
+  document.getElementById("meses").value = "48";
   document.getElementById("resultado").innerHTML = "";
 }
 </script>
